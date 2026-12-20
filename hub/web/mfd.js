@@ -359,7 +359,13 @@
 
   // ---------- NAV: live map (own aircraft, track, radar contacts) ----------
   const trail = []; let lastTrailT = 0;
+  let trackClear = null;       // hub 2.7.3: the game's "MFD: clear MAP track line" count (a change clears the track)
   function sampleTrail() {
+    const tc = snap.data.trk;
+    if (typeof tc === "number") {
+      if (trackClear !== null && tc !== trackClear) trail.length = 0;
+      trackClear = tc;
+    }
     const p = snap.data.pos, now = performance.now();
     if (!p || num(p.x) === null || num(p.z) === null || now - lastTrailT < 1000) return;
     lastTrailT = now;

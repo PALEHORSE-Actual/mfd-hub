@@ -35,7 +35,7 @@ from urllib.parse import parse_qs, urlparse
 
 import mapcap
 
-VERSION = "2.7.2"
+VERSION = "2.7.3"
 IS_WIN = os.name == "nt"
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB_DIR = os.environ.get("MFD_WEB", os.path.join(HERE, "web"))
@@ -388,6 +388,9 @@ def rmws_keys(pkt):
     if isinstance(m, dict) and m.get("key"):
         out["mapkey"] = mapcap.safe_key(m["key"])
     out["cockpit"] = clean_cockpit(pkt.get("cockpit"))
+    trk = (pkt.get("mfd") or {}).get("trk") if isinstance(pkt.get("mfd"), dict) else None
+    if isinstance(trk, int) and not isinstance(trk, bool):
+        out["trk"] = trk           # hub 2.7.3 / RMWS v0.17: "MFD: clear MAP track line" presses (a change clears the track)
     return out
 
 
