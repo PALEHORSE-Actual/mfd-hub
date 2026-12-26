@@ -3,7 +3,7 @@ rem =====================================================================
 rem  Install MFD Hub.bat  -  installs or updates the MFD Hub in one go.
 rem  Download this one file, double-click it, and follow the window.
 rem  Run it again at any time to update. Your screens and settings are kept.
-rem  https://github.com/CHATTERBOX98/mfd-hub
+rem  https://github.com/PALEHORSE-Actual/mfd-hub
 rem =====================================================================
 setlocal
 set "MFDI_SELF=%~f0"
@@ -15,7 +15,7 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch {}
 
-$RepoZip   = 'https://github.com/CHATTERBOX98/mfd-hub/archive/refs/heads/main.zip'
+$RepoZip   = 'https://github.com/PALEHORSE-Actual/mfd-hub/archive/refs/heads/main.zip'
 $PythonExe = 'https://www.python.org/ftp/python/3.13.17/python-3.13.17-amd64.exe'
 $Dest      = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'MFD-Hub'
 $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
